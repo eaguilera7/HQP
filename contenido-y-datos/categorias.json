@@ -18,11 +18,24 @@
       "esProtagonista": true,
       "slug": "/catalogo/cacao",
       "resumenConfirmado": "Producto protagonista de la oferta exportable ecuatoriana de HQP Ecuador hacia los Países Bajos.",
+      "introduccionBreve": "Eje central de nuestra propuesta exportable desde Ecuador hacia compradores e importadores en los Países Bajos. Especificaciones de variedad, fermentación y empaque se confirman según requerimiento comercial.",
+      "parametrosCotizables": [
+        "Formato o presentación requerida",
+        "Cantidad estimada y unidad de despacho",
+        "Ciudad o puerto de destino"
+      ],
+      "imagenDemo": {
+        "src": "/images/cacao-editorial.jpg",
+        "alt": "Imagen ilustrativa de granos de cacao y mazorca abierta sobre superficie clara",
+        "esIlustrativa": true,
+        "leyenda": "Imagen ilustrativa de referencia para demo"
+      },
       "fichasValidadasDisponibles": false,
       "estadoValidacion": "pendiente-de-variedades-y-fichas-tecnicas",
+      "productosConfirmados": [],
       "activosPrevistos": {
         "carpetaOriginales": "marca-y-activos/imagenes/cacao/",
-        "videoAperturaOriginal": "marca-y-activos/videos/apertura-cacao/"
+        "videoAperturaOriginal": "marca-y-activos/videos/apertura-cacao/apertura-cacao-master.mp4"
       }
     },
     {
@@ -32,8 +45,21 @@
       "esProtagonista": false,
       "slug": "/catalogo/rosas",
       "resumenConfirmado": "Línea florícola ecuatoriana de exportación disponible para cotización B2B hacia los Países Bajos.",
+      "introduccionBreve": "Rosas ecuatorianas de exportación seleccionadas para importadores, mayoristas florícolas y distribuidores B2B. Variedades, largos de tallo y empaque se alinean directamente por cotización.",
+      "parametrosCotizables": [
+        "Gama cromática o referencia deseada",
+        "Cantidad de tallos o cajas y frecuencia",
+        "Ciudad de destino en Países Bajos u otro mercado"
+      ],
+      "imagenDemo": {
+        "src": "/images/rosas-editorial.jpg",
+        "alt": "Imagen ilustrativa de rosas frescas de tallo largo sobre lino marfil",
+        "esIlustrativa": true,
+        "leyenda": "Imagen ilustrativa de referencia para demo"
+      },
       "fichasValidadasDisponibles": false,
       "estadoValidacion": "pendiente-de-variedades-y-fichas-tecnicas",
+      "productosConfirmados": [],
       "activosPrevistos": {
         "carpetaOriginales": "marca-y-activos/imagenes/rosas/"
       }
@@ -45,8 +71,21 @@
       "esProtagonista": false,
       "slug": "/catalogo/frutas-frescas",
       "resumenConfirmado": "Oferta de frutas frescas ecuatorianas orientada a importadores y distribuidores B2B.",
+      "introduccionBreve": "Selección de frutas frescas de origen ecuatoriano para comercio internacional. Disponibilidad estacional, calibres y condiciones de cadena logística se revisan con el equipo de HQP.",
+      "parametrosCotizables": [
+        "Especie o línea frutal de interés",
+        "Volumen estimado y unidad de embarque",
+        "Ventana de entrega y destino"
+      ],
+      "imagenDemo": {
+        "src": "/images/frutas-frescas-editorial.jpg",
+        "alt": "Imagen ilustrativa de frutas tropicales frescas sobre superficie clara",
+        "esIlustrativa": true,
+        "leyenda": "Imagen ilustrativa de referencia para demo"
+      },
       "fichasValidadasDisponibles": false,
       "estadoValidacion": "pendiente-de-especies-y-fichas-tecnicas",
+      "productosConfirmados": [],
       "activosPrevistos": {
         "carpetaOriginales": "marca-y-activos/imagenes/frutas-frescas/"
       }
@@ -58,8 +97,21 @@
       "esProtagonista": false,
       "slug": "/catalogo/pulpas-de-fruta",
       "resumenConfirmado": "Línea de pulpas de fruta ecuatorianas para industria alimentaria, distribución y cotización mayorista.",
+      "introduccionBreve": "Pulpas de fruta ecuatorianas orientadas a importadores, distribuidores e industria alimentaria. Sabores, empaques industriales y condiciones de despacho se confirman según requerimiento.",
+      "parametrosCotizables": [
+        "Fruta o perfil de pulpa consultado",
+        "Cantidad en kilogramos, toneladas o contenedores",
+        "Puerto o ciudad de destino"
+      ],
+      "imagenDemo": {
+        "src": "/images/pulpas-de-fruta-editorial.jpg",
+        "alt": "Imagen ilustrativa de pulpas naturales de fruta tropical en recipientes de vidrio",
+        "esIlustrativa": true,
+        "leyenda": "Imagen ilustrativa de referencia para demo"
+      },
       "fichasValidadasDisponibles": false,
       "estadoValidacion": "pendiente-de-sabores-y-fichas-tecnicas",
+      "productosConfirmados": [],
       "activosPrevistos": {
         "carpetaOriginales": "marca-y-activos/imagenes/pulpas-de-fruta/"
       }

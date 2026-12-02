@@ -1,47 +1,41 @@
 # Flujo de Solicitud de Cotización — HQP Ecuador
 
-## 1. Objetivo comercial del flujo
+## 1. Objetivo comercial y recorrido
 
-Facilitar que compradores e importadores interesados en la oferta de **HQP Ecuador** hacia los **Países Bajos** envíen un requerimiento comercial claro, permitiendo al equipo de HQP continuar la conversación para confirmar disponibilidad, especificaciones y condiciones de exportación.
+El flujo B2B de **HQP Ecuador** guía al comprador sin fricción a través de cinco pasos claros:
 
-## 2. Puntos de entrada y conservación de contexto
+**catálogo → categoría o producto → solicitud → resumen editable → confirmación de demo**
 
-La llamada a la acción unificada en toda la web es **`Solicitar cotización`**.
+En producción futura, tras recibir la solicitud, el equipo de HQP contactará al comprador para revisar disponibilidad y condiciones comerciales. La web no muestra precios, carrito, pagos ni servicios externos.
 
-| Origen del visitante | URL / Contexto enviado | Comportamiento en `/cotizacion` |
-| :--- | :--- | :--- |
-| **Navegación principal o portada** | `/cotizacion` | El campo **Producto de interés** aparece listo para elegir entre las 4 categorías confirmadas (`Cacao`, `Rosas`, `Frutas frescas`, `Pulpas de fruta`). |
-| **Página de categoría** | `/cotizacion?categoria=cacao` *(ejemplo)* | Preselecciona automáticamente la categoría correspondiente (`Cacao`) y muestra una etiqueta resumen visible del contexto elegido. |
-| **Ficha individual de producto** | `/cotizacion?categoria=cacao&producto=<slug>` | Preselecciona tanto la categoría como el producto específico para que el comprador no deba volver a escribirlo. |
+## 2. Conservación de selección
 
-El usuario siempre puede cambiar manualmente su selección dentro del formulario si desea consultar por otra línea o por un pedido combinado.
+- Al llegar desde una categoría o ficha mediante `"Solicitar cotización"` (`/cotizacion?categoria=pulpas-de-fruta` o con `&producto=<slug>`), el selector **Producto o categoría de interés** aparece preseleccionado con esa opción.
+- El visitante puede cambiar la selección en cualquier momento dentro del formulario.
 
-## 3. Campos propuestos del formulario
+## 3. Campos del formulario de solicitud
 
-| Campo | Tipo | Obligatorio | Etiqueta propuesta (ES) | Ayuda / Validación |
+| Campo | Clave | Tipo | Obligatorio | Regla de validación |
 | :--- | :--- | :--- | :--- | :--- |
-| `nombre` | Texto | Sí | Nombre completo | Mínimo 2 caracteres. |
-| `empresa` | Texto | Sí | Empresa / Importadora | Razón social o nombre comercial del comprador. |
-| `correo` | Email | Sí | Correo comercial | Formato de correo corporativo válido. |
-| `productoInteres` | Selector (con soporte preseleccionado) | Sí | Producto o categoría de interés | Opciones base: `Cacao`, `Rosas`, `Frutas frescas`, `Pulpas de fruta` (+ fichas validadas cuando existan). |
-| `volumenEstimado` | Texto | No *(recomendado)* | Volumen estimado | Ej.: kg, toneladas, cajas o frecuencia aproximada. |
-| `mensaje` | Área de texto | No *(recomendado)* | Mensaje y requerimientos | Puerto/ciudad de destino en Países Bajos, presentación esperada o consultas técnicas. |
+| **Nombre** | `nombre` | Texto | Sí | No vacío (mínimo 2 caracteres). |
+| **Empresa** | `empresa` | Texto | Sí | No vacío. |
+| **Correo comercial** | `correo` | Email | Sí | Formato de correo válido. |
+| **Teléfono** | `telefono` | Teléfono (`tel`) | Sí | No vacío (mínimo 6 caracteres/dígitos). |
+| **Producto o categoría de interés** | `categoriaId` | Selector | Sí | Una de las categorías confirmadas en `categorias.json` (o ficha validada cuando exista). |
+| **Cantidad** | `cantidad` | Numérico (`number`) | Sí | Campo **separado** de la unidad; debe ser un número estrictamente positivo (`> 0`). |
+| **Unidad** | `unidad` | Selector (`select`) | Sí | Campo **separado** de la cantidad: `kg`, `t`, `cajas`, `tallos`, `pallets`, `contenedores`. |
+| **Ciudad de destino** | `ciudadDestino` | Texto | Sí | No vacío (ej. `Róterdam`). |
+| **País de destino** | `paisDestino` | Texto | Sí | No vacío (ej. `Países Bajos`). |
+| **Mensaje** | `mensaje` | Área de texto | No *(opcional)* | Notas sobre presentación, frecuencia o requerimientos adicionales. |
 
-- **Etiqueta del botón de envío:** `Solicitar cotización` (manteniendo consistencia con la CTA del sitio).
+## 4. Resumen editable y confirmación de demo
 
-## 4. Comportamiento esperado tras el envío
-
-### 4.1 En producción futura *(después de validar e integrar con correo/CRM de HQP)*
-1. Confirmación clara de recepción del requerimiento.
-2. Indicación honesta de que el equipo comercial de HQP Ecuador revisará el requerimiento y se comunicará directamente para confirmar disponibilidad, especificaciones técnicas y condiciones comerciales (nunca prometer confirmación automática de compra ni cierre inmediato de pedido).
-
-### 4.2 En la futura demo local *(obligatorio)*
-Dado que la demo local en `web/` operará sin servidor de correo ni servicios externos, **toda solicitud enviada en la demo local debe mostrar de manera explícita e inequívoca que fue simulada y que no se envió**.
-
-Texto modelo obligatorio para la respuesta en la demo local:
-
-> **Solicitud simulada en demo local (no enviada)**
-> Esta demostración no está conectada a un servidor de correo ni a los canales comerciales de HQP Ecuador, por lo que **tu solicitud fue simulada localmente y no se envió**.
-> En la versión productiva, el equipo de HQP revisará tu requerimiento sobre *[Producto seleccionado]* y se comunicará contigo para confirmar disponibilidad y condiciones.
-
-Además, la pantalla mostrará un resumen de los datos ingresados en la prueba y un botón para editar o iniciar una nueva simulación.
+1. **Resumen editable (`solicitud → resumen`)**:
+   - Al enviar el formulario validado, se muestra una vista previa ordenada con todos los datos capturados (contacto, producto o categoría, `cantidad` + `unidad`, `ciudad, país` de destino y mensaje si existe).
+   - Incluye la explicación comercial: *«En la versión final, el equipo de HQP Ecuador revisará tu requerimiento y te contactará para confirmar disponibilidad y condiciones.»*
+   - Incluye el botón **`Editar datos`** para regresar al formulario conservando cada valor y permitir correcciones antes de confirmar.
+2. **Confirmación de demo (`resumen → confirmación de demo`)**:
+   - Al pulsar **`Confirmar solicitud`**, se muestra de forma explícita y literal:
+     > **Solicitud simulada. No se envió ningún dato**
+   - Reitera que esta es una demostración local sin conexión a servicios externos y que en la versión final el equipo de HQP contactará al comprador para revisar disponibilidad y condiciones.
+   - Permite iniciar una nueva solicitud o volver al catálogo.

@@ -2,31 +2,18 @@
 
 ## Propósito del área
 
-`qa-y-pruebas/` concentra los criterios de verificación, listas de chequeo, reportes de revisión visual, pruebas de accesibilidad y auditorías funcionales que se ejecutarán sobre la futura demo local en `web/` y sobre los datos del proyecto.
+`qa-y-pruebas/` concentra los criterios de verificación, reportes de pruebas ejecutadas sobre la demo local en `web/` y listas de chequeo de accesibilidad, diseño y fidelidad comercial B2B.
 
-## Qué corresponde guardar aquí
+## Documentos disponibles
 
-- Planes y listas de verificación manual y automatizada por vista (`/`, `/catalogo`, `/catalogo/:categoria`, `/catalogo/:categoria/:producto`, `/cotizacion`, `/sobre-hqp`).
-- Evidencias de prueba en escritorio y móvil, resultados de contraste WCAG y navegación por teclado.
-- Registro de incidencias previas a la aprobación de HQP Ecuador.
+- [verificacion-demo-fase-2.md](./verificacion-demo-fase-2.md) — Registro detallado de los escenarios verificados en la Fase 2 (compilación de producción, servidor local, flujo de `500 kg` de pulpa a Róterdam, Países Bajos, movimiento reducido y observaciones pendientes de revisión visual en navegador).
 
-## Matriz mínima de criterios de aceptación para la demo local (Fase 2)
+## Matriz base de criterios de aceptación
 
-1. **Fidelidad al modelo comercial B2B**:
-   - Verificar que no existan precios, símbolos monetarios de venta, carrito de compras, pasarelas de pago ni confirmaciones automáticas de compra.
-   - Confirmar que la CTA principal sea `"Solicitar cotización"` de forma consistente en todo el sitio.
-2. **Integridad de las cuatro categorías y veracidad de datos**:
-   - Verificar orden y presencia exacta de `Cacao` (protagonista en inicio), `Rosas`, `Frutas frescas` y `Pulpas de fruta` según [categorias.json](../contenido-y-datos/categorias.json).
-   - Confirmar que no aparezcan variedades, certificaciones, procedencias o contactos inventados y que cualquier material ilustrativo temporal esté claramente identificado según [licencias.md](../marca-y-activos/licencias.md).
-3. **Apertura audiovisual de cacao**:
-   - El video reproduce sin sonido (`muted`, `playsinline`).
-   - Titular, navegación principal y botón `"Solicitar cotización"` son visibles e interactivos desde `t = 0s`, sin bloqueo.
-   - Con `prefers-reduced-motion: reduce` activado o ante fallo/demora de red, se muestra la imagen `poster` estática.
-4. **Flujo de cotización y simulación local**:
-   - Al navegar desde una categoría o ficha a `/cotizacion`, el producto o categoría seleccionada se conserva preseleccionada en el formulario.
-   - Al enviar en la demo local, se muestra de forma visible e inequívoca que **la solicitud fue simulada y no se envió**.
-5. **Accesibilidad y vista móvil**:
-   - Navegación completa con teclado (`Tab`, `Shift+Tab`, `Enter`, `Space`) con foco visible (`#8C6214` / contraste verificable).
-   - Sin desbordamiento horizontal desde `320 px` de ancho y contraste conforme a [guia-de-marca.md](../marca-y-activos/guia-de-marca.md).
+1. **Fidelidad al modelo comercial B2B**: sin precios, carrito de compras, pagos ni conexiones externas; CTA unificada `"Solicitar cotización"`.
+2. **Cuatro categorías confirmadas**: `Cacao` (protagonista), `Rosas`, `Frutas frescas` y `Pulpas de fruta` leídas desde [categorias.json](../contenido-y-datos/categorias.json).
+3. **Apertura de cacao**: reproducción única en silencio cuando exista el clip y respaldo obligatorio con imagen fija ante ausencia del video, fallo o `prefers-reduced-motion: reduce`.
+4. **Recorrido de cotización**: `catálogo → categoría/producto → solicitud → resumen editable → confirmación de demo` (`Solicitud simulada. No se envió ningún dato`), con cantidad positiva separada de unidad.
+5. **Accesibilidad y responsividad**: navegación por teclado, foco visible, contraste verificado y diseño adaptable a escritorio y móvil.
 
 Volver al [README raíz](../README.md).
