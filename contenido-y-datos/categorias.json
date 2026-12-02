@@ -1,0 +1,68 @@
+{
+  "proyecto": "HQP Ecuador",
+  "significado": "High Quality Products",
+  "paisOrigen": "Ecuador",
+  "mercadoDestinoConfirmado": "Países Bajos",
+  "idiomaDemoInicial": "es",
+  "idiomasPrevistos": ["es", "en"],
+  "modeloComercial": "catalogo-b2b-cotizacion",
+  "llamadaALaAccionPrincipal": "Solicitar cotización",
+  "incluyePrecios": false,
+  "incluyeCarrito": false,
+  "incluyePagos": false,
+  "categorias": [
+    {
+      "id": "cacao",
+      "nombre": "Cacao",
+      "orden": 1,
+      "esProtagonista": true,
+      "slug": "/catalogo/cacao",
+      "resumenConfirmado": "Producto protagonista de la oferta exportable ecuatoriana de HQP Ecuador hacia los Países Bajos.",
+      "fichasValidadasDisponibles": false,
+      "estadoValidacion": "pendiente-de-variedades-y-fichas-tecnicas",
+      "activosPrevistos": {
+        "carpetaOriginales": "marca-y-activos/imagenes/cacao/",
+        "videoAperturaOriginal": "marca-y-activos/videos/apertura-cacao/"
+      }
+    },
+    {
+      "id": "rosas",
+      "nombre": "Rosas",
+      "orden": 2,
+      "esProtagonista": false,
+      "slug": "/catalogo/rosas",
+      "resumenConfirmado": "Línea florícola ecuatoriana de exportación disponible para cotización B2B hacia los Países Bajos.",
+      "fichasValidadasDisponibles": false,
+      "estadoValidacion": "pendiente-de-variedades-y-fichas-tecnicas",
+      "activosPrevistos": {
+        "carpetaOriginales": "marca-y-activos/imagenes/rosas/"
+      }
+    },
+    {
+      "id": "frutas-frescas",
+      "nombre": "Frutas frescas",
+      "orden": 3,
+      "esProtagonista": false,
+      "slug": "/catalogo/frutas-frescas",
+      "resumenConfirmado": "Oferta de frutas frescas ecuatorianas orientada a importadores y distribuidores B2B.",
+      "fichasValidadasDisponibles": false,
+      "estadoValidacion": "pendiente-de-especies-y-fichas-tecnicas",
+      "activosPrevistos": {
+        "carpetaOriginales": "marca-y-activos/imagenes/frutas-frescas/"
+      }
+    },
+    {
+      "id": "pulpas-de-fruta",
+      "nombre": "Pulpas de fruta",
+      "orden": 4,
+      "esProtagonista": false,
+      "slug": "/catalogo/pulpas-de-fruta",
+      "resumenConfirmado": "Línea de pulpas de fruta ecuatorianas para industria alimentaria, distribución y cotización mayorista.",
+      "fichasValidadasDisponibles": false,
+      "estadoValidacion": "pendiente-de-sabores-y-fichas-tecnicas",
+      "activosPrevistos": {
+        "carpetaOriginales": "marca-y-activos/imagenes/pulpas-de-fruta/"
+      }
+    }
+  ]
+}
